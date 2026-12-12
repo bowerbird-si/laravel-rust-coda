@@ -259,13 +259,15 @@ All offsets below are **0-indexed character offsets** (equal to Febelfin 1-index
 
 ### 5.3 Structured communications and SEPA Direct Debit
 
-When the communication indicator in Record `2.1` (54 chars) or Record `3.1` (74 chars) is `"1"`, the remaining 53 or 73 characters form a structured communication:
+When the communication indicator in Record `2.1` (54 chars) or Record `3.1` (74 chars) is `"1"`, the remaining 53 or 73 characters form a structured communication. Any other indicator value — including `"0"`, a space `" "`, or another character such as `"2"` — is treated as unstructured free text, not an error.
+
+For structured communications (indicator `"1"`):
 - **Type code:** first 3 characters (`0..3`).
 - **Payload:** remaining 50 or 70 characters (`3..`).
 - **Extracted structured message:**
   - Type `"101"` or `"102"`: first 12 characters of payload (`0..12`).
-  - Type `"105"`: if payload length is at least 57 characters (i.e. in Record `3.1` where payload is 70 chars), 12 characters starting at payload offset 45 (`45..57`); otherwise `""`.
-  - Type `"127"` with transaction code family `"05"`: parsed as SEPA Direct Debit:
+  - Type `"105"`: if payload length is at least 57 characters (i.e. in Record `3.1` where payload is 70 chars), 12 characters starting at payload offset 45 (`45..57`). In Record `2.1` (where the payload is 50 chars), type `"105"` always yields `""`.
+  - Type `"127"` with transaction code family `"05"`: parsed as SEPA Direct Debit (for Record `3.1`, this check uses that Record `3.1`'s own transaction code family, not the preceding Record `2.1`'s):
     - `settlement_date`: payload `0..6` (`DDMMYY`)
     - `direct_debit_type`: payload `6..7` as integer
     - `scheme`: payload `7..8` as integer
@@ -303,9 +305,10 @@ When the communication indicator in Record `2.1` (54 chars) or Record `3.1` (74 
    - All subsequent records until the next Record `0` belong to that statement. Sequence numbers may reset or repeat across separate statements.
 2. **Transaction grouping within a statement:**
    - Collect all Movement (`2.1`, `2.2`, `2.3`) and Information (`3.1`, `3.2`, `3.3`) records in order.
-   - Records with the same continuous sequence number stay in the same transaction group, **except** that a new group is also started whenever the detail number changes on either:
-     - a collective operation (a record carrying transaction code operation `"07"`), or
-     - a totalized detail movement (a Record `2.1` carrying transaction code type `"5"`, `"6"`, or `"7"`).
+   - Records with the same continuous sequence number stay in the same transaction group, **except** that a new group is also started when the incoming record's detail number differs from the group's **opening** detail number AND the incoming record is either:
+     - a collective operation (Record `2.1` or Record `3.1` carrying transaction code operation `"07"`), or
+     - a totalized detail movement (Record `2.1` carrying transaction code type `"5"`, `"6"`, or `"7"`).
+   - Continuation records (`2.2`, `2.3`, `3.2`, `3.3`) never start a new group on a detail-number change.
    - Example: sequence `0001` detail `0000` (Record `2.1` type `1`, summary) followed by sequence `0001` detail `0001` (Record `2.1` type `5`, detail) and sequence `0001` detail `0002` (Record `2.1` type `5`, detail) produces three separate groups.
 3. **Globalization filtering:**
    - Any transaction group without a Record `2.1` is dropped.
@@ -338,3 +341,4 @@ Running `conformance/generate.sh` invokes the pinned PHP package (`codelicious/p
 | 2026-12-12 | Spec reviewer | Codex `gpt-6.2-sol` (`high`) | Read-only review of spec completeness, PHP oracle parity, independent-implementation hygiene, threat model, and fixture contract. Findings folded into `design/SPEC.md`, `design/threat-model.md`, `kit.toml`, `parity.toml`, and `conformance/`. |
 | 2026-12-12 | Implementer | Codex implementation session | Implemented from this specification, the synthetic fixtures and public references. Did not read the upstream source or tests. |
 | 2026-12-12 | Spec writer (Q&A) | OSS Orchestrator | Answered four implementer questions in prose after reading the upstream source; wrote no implementation code. |
+| 2026-12-12 | Spec writer (Q&A fixtures) | GLM spec-writer session | Added 4 synthetic conformance cases and PHP-generated fixtures for the four Q&A clarifications and updated §5.3 and §6 prose. Wrote no implementation code. |

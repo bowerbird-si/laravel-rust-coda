@@ -249,7 +249,8 @@ function serializeLine(LineInterface $line): array
     if ($line instanceof InformationPart1Line) {
         $msg = $line->getMessageOrStructuredMessage();
         $sm = $msg->getStructuredMessage();
-        return $base + [
+        $sdd = $sm?->getSepaDirectDebit();
+        $out = $base + [
             'seq' => $line->getSequenceNumber()->getValue(),
             'detail' => $line->getSequenceNumberDetail()->getValue(),
             'bank_reference' => $line->getBankReference()->getValue(),
@@ -257,6 +258,17 @@ function serializeLine(LineInterface $line): array
             'structured_type' => $sm?->getType(),
             'structured_message' => $sm?->getStructuredMessage(),
         ];
+        if ($sdd !== null) {
+            $out['sepa_direct_debit'] = [
+                'settlement_date' => $sdd->getSettlementDate()->getValue()->format('Y-m-d'),
+                'type' => $sdd->getType(),
+                'scheme' => $sdd->getScheme(),
+                'paid_reason' => $sdd->getPaidReason(),
+                'creditor_identification_code' => $sdd->getCreditorIdentificationCode(),
+                'mandate_reference' => $sdd->getMandateReference(),
+            ];
+        }
+        return $out;
     }
     if ($line instanceof InformationPart2Line || $line instanceof InformationPart3Line) {
         return $base + [

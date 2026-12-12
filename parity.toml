@@ -23,7 +23,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 26
+count = 30
 source = "self"
 
 [parity]
@@ -287,6 +287,8 @@ core = true
 tests = [
     "conformance/fixtures/statements.json#structured-messages-and-sepa",
     "crates/laravel-rust-coda-core/tests/conformance.rs::structured_messages_and_sepa",
+    # Pending Rust test wiring by implementer:
+    "conformance/fixtures/qa_edge_cases.json#edge-type-105-in-21",
 ]
 
 [[ability]]
@@ -297,6 +299,8 @@ core = false
 tests = [
     "conformance/fixtures/statements.json#structured-messages-and-sepa",
     "crates/laravel-rust-coda-core/tests/conformance.rs::structured_messages_and_sepa",
+    # Pending Rust test wiring by implementer:
+    "conformance/fixtures/qa_edge_cases.json#raw-info-31-sepa-family",
 ]
 
 [[ability]]
@@ -309,6 +313,8 @@ tests = [
     "crates/laravel-rust-coda-core/tests/conformance.rs::basic_single_statement",
     "conformance/fixtures/statements.json#info-fallback-and-messages",
     "crates/laravel-rust-coda-core/tests/conformance.rs::info_fallback_and_messages",
+    # Pending Rust test wiring by implementer:
+    "conformance/fixtures/qa_edge_cases.json#edge-non-binary-comm-indicator",
 ]
 
 [[ability]]
@@ -321,6 +327,8 @@ tests = [
     "crates/laravel-rust-coda-core/tests/conformance.rs::globalization_and_collective",
     "conformance/fixtures/statements.json#edge-globalization-cross-sequence",
     "crates/laravel-rust-coda-core/tests/conformance.rs::edge_globalization_cross_sequence",
+    # Pending Rust test wiring by implementer:
+    "conformance/fixtures/qa_edge_cases.json#edge-detail-change-grouping",
 ]
 
 [[ability]]

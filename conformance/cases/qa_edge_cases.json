@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "id": "edge-non-binary-comm-indicator",
+      "fn": "parse_lines",
+      "lines": [
+        "0000015032600005        QA00000001EXAMPLE CORP              TESTBEBB   00000000000 00000TXREF00000000001RELREF0000000001       2",
+        "12001BE00000000000000                  EUR0000000001250000140326EXAMPLE CORP              MAIN OPERATING ACCOUNT             001",
+        "2100010000BANKREF00000000000001000000000050000015032600101000 SPACE INDICATOR FREE TEXT                            1503260010000",
+        "2100020000BANKREF000000000000010000000000500000150326001010002DIGIT TWO INDICATOR FREE TEXT                        1503260010000",
+        "8001BE00000000000000                  EUR0000000001750000150326                                                                 "
+      ]
+    },
+    {
+      "id": "edge-detail-change-grouping",
+      "fn": "parse_lines",
+      "lines": [
+        "0000015032600005        QA00000002EXAMPLE CORP              TESTBEBB   00000000000 00000TXREF00000000001RELREF0000000001       2",
+        "12001BE00000000000000                  EUR0000000001250000140326EXAMPLE CORP              MAIN OPERATING ACCOUNT             001",
+        "2100010000BANKREF000000000000010000000000500000150326001010000PART 1                                               1503260010000",
+        "2200010001PART 2                                               REF-CONT                                                         ",
+        "2300010002BE00000000000001 EUR                 CONT PARTY                         PART 3                                        ",
+        "2100020000BANKREF000000000000010000000000500000150326001070000                                                     1503260010000",
+        "3100020001BANKREF00000000000001001070000SPLIT COLLECTIVE 31                                                                     ",
+        "2100030001BANKREF000000000000010000000000500000150326501010000TOTALIZED DETAIL 1                                   1503260010000",
+        "2100030002BANKREF000000000000010000000000500000150326501010000TOTALIZED DETAIL 2                                   1503260010000",
+        "8001BE00000000000000                  EUR0000000001750000150326                                                                 "
+      ]
+    },
+    {
+      "id": "raw-info-31-sepa-family",
+      "fn": "raw_parse_lines",
+      "lines": [
+        "3100010000BANKREF00000000000001005030001127150326120BE00ZZZ0000000000                  MANDATE-REF-FULL-26-CHARS!               ",
+        "3100020000BANKREF00000000000001001030001127150326120BE00ZZZ0000000000                  MANDATE-REF-FULL-26-CHARS!               "
+      ]
+    },
+    {
+      "id": "edge-type-105-in-21",
+      "fn": "parse_lines",
+      "lines": [
+        "0000015032600005        QA00000004EXAMPLE CORP              TESTBEBB   00000000000 00000TXREF00000000001RELREF0000000001       2",
+        "12001BE00000000000000                  EUR0000000001250000140326EXAMPLE CORP              MAIN OPERATING ACCOUNT             001",
+        "2100010000BANKREF000000000000010000000000500000150326001010001105AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA123451503260010000",
+        "8001BE00000000000000                  EUR0000000001750000150326                                                                 "
+      ]
+    }
+  ]
+}
