@@ -81,6 +81,9 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-coda/blob/main/docs
 <!-- /kit:counts -->
 
 <!-- kit:related -->
+## Related packages
+
+- [`laravel-go-coda`](https://github.com/bowerbird-si/laravel-go-coda): the Go version of this package.
 <!-- /kit:related -->
 
 ## Contributing
