@@ -289,6 +289,7 @@ tests = [
     "crates/laravel-rust-coda-core/tests/conformance.rs::structured_messages_and_sepa",
     # Pending Rust test wiring by implementer:
     "conformance/fixtures/qa_edge_cases.json#edge-type-105-in-21",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::edge_type_105_in_21",
 ]
 
 [[ability]]
@@ -301,6 +302,7 @@ tests = [
     "crates/laravel-rust-coda-core/tests/conformance.rs::structured_messages_and_sepa",
     # Pending Rust test wiring by implementer:
     "conformance/fixtures/qa_edge_cases.json#raw-info-31-sepa-family",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_info_31_sepa_family",
 ]
 
 [[ability]]
@@ -315,6 +317,7 @@ tests = [
     "crates/laravel-rust-coda-core/tests/conformance.rs::info_fallback_and_messages",
     # Pending Rust test wiring by implementer:
     "conformance/fixtures/qa_edge_cases.json#edge-non-binary-comm-indicator",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::edge_non_binary_comm_indicator",
 ]
 
 [[ability]]
@@ -329,6 +332,7 @@ tests = [
     "crates/laravel-rust-coda-core/tests/conformance.rs::edge_globalization_cross_sequence",
     # Pending Rust test wiring by implementer:
     "conformance/fixtures/qa_edge_cases.json#edge-detail-change-grouping",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::edge_detail_change_grouping",
 ]
 
 [[ability]]

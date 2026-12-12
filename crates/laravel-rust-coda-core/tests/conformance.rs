@@ -2,11 +2,11 @@
 
 use std::{error::Error as StdError, path::Path};
 
-use laravel_rust_coda_core::{Communication, Error, Parser, Record, Statement};
+use laravel_rust_coda_core::{Communication, Error, Parser, Record, SepaDirectDebit, Statement};
 use serde_json::{Value, json};
 
 const CASES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../conformance/cases/");
-const MANIFESTS: [(&str, &str); 3] = [
+const MANIFESTS: [(&str, &str); 4] = [
     (
         include_str!("../../../conformance/cases/statements.json"),
         include_str!("../../../conformance/fixtures/statements.json"),
@@ -19,7 +19,20 @@ const MANIFESTS: [(&str, &str); 3] = [
         include_str!("../../../conformance/cases/errors.json"),
         include_str!("../../../conformance/fixtures/errors.json"),
     ),
+    (
+        include_str!("../../../conformance/cases/qa_edge_cases.json"),
+        include_str!("../../../conformance/fixtures/qa_edge_cases.json"),
+    ),
 ];
+
+fn sepa_json(debit: SepaDirectDebit) -> Value {
+    json!({
+        "settlement_date": debit.settlement_date.to_string(),
+        "type": debit.direct_debit_type, "scheme": debit.scheme, "paid_reason": debit.paid_reason,
+        "creditor_identification_code": debit.creditor_identification_code,
+        "mandate_reference": debit.mandate_reference
+    })
+}
 
 fn statement_json(statement: Statement) -> Value {
     let account = statement.account;
@@ -45,12 +58,7 @@ fn statement_json(statement: Statement) -> Value {
                     "type": t.transaction_code.kind, "family": t.transaction_code.family,
                     "operation": t.transaction_code.operation, "category": t.transaction_code.category
                 },
-                "sepa_direct_debit": t.sepa_direct_debit.map(|debit| json!({
-                    "settlement_date": debit.settlement_date.to_string(),
-                    "type": debit.direct_debit_type, "scheme": debit.scheme, "paid_reason": debit.paid_reason,
-                    "creditor_identification_code": debit.creditor_identification_code,
-                    "mandate_reference": debit.mandate_reference
-                }))
+                "sepa_direct_debit": t.sepa_direct_debit.map(sepa_json)
             })
         })
         .collect();
@@ -109,11 +117,19 @@ fn record_json(record: Record) -> Value {
             "other_account_full": m.account_and_currency, "other_name": m.name, "message": m.message
         }),
         Record::Information(i) => {
+            let debit = match &i.communication {
+                Communication::Structured(message) => message.sepa_direct_debit.clone(),
+                _ => None,
+            };
             let (message, kind, reference) = communication_json(i.communication);
-            json!({
+            let mut projected = json!({
                 "type": 31, "seq": i.sequence.number, "detail": i.sequence.detail, "bank_reference": i.bank_reference,
                 "message": message, "structured_type": kind, "structured_message": reference
-            })
+            });
+            if let Some(debit) = debit {
+                projected["sepa_direct_debit"] = sepa_json(debit);
+            }
+            projected
         }
         Record::InformationContinuation(f) => json!({
             "type": 32, "seq": f.sequence.number, "detail": f.sequence.detail, "message": f.text
@@ -421,4 +437,37 @@ fn error_raw_empty_lines() -> Result<(), Box<dyn StdError>> {
 #[test]
 fn error_raw_unknown_record() -> Result<(), Box<dyn StdError>> {
     compare(2, "error-raw-unknown-record")
+}
+
+#[test]
+fn qa_fixture_inventory() -> Result<(), Box<dyn StdError>> {
+    compare_inventory(
+        3,
+        &[
+            "edge-non-binary-comm-indicator",
+            "edge-detail-change-grouping",
+            "raw-info-31-sepa-family",
+            "edge-type-105-in-21",
+        ],
+    )
+}
+
+#[test]
+fn edge_non_binary_comm_indicator() -> Result<(), Box<dyn StdError>> {
+    compare(3, "edge-non-binary-comm-indicator")
+}
+
+#[test]
+fn edge_detail_change_grouping() -> Result<(), Box<dyn StdError>> {
+    compare(3, "edge-detail-change-grouping")
+}
+
+#[test]
+fn raw_info_31_sepa_family() -> Result<(), Box<dyn StdError>> {
+    compare(3, "raw-info-31-sepa-family")
+}
+
+#[test]
+fn edge_type_105_in_21() -> Result<(), Box<dyn StdError>> {
+    compare(3, "edge-type-105-in-21")
 }

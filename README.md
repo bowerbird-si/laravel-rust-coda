@@ -77,7 +77,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-coda/blob/main/docs
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-38 tests · 30 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
+43 tests · 30 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
