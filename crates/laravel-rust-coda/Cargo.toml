@@ -1,6 +1,6 @@
 [package]
 name = "laravel-rust-coda"
-description = "Rust port of codelicious/php-coda-parser: parse Belgian CODA bank statement files. Community package, not affiliated with Laravel."
+description = "Independent Rust implementation of the behaviour of codelicious/php-coda-parser for parsing Belgian CODA bank statement files. Community package, not affiliated with Laravel."
 documentation = "https://docs.rs/laravel-rust-coda"
 readme = "README.md"
 keywords = ["laravel", "coda", "php-coda-parser", "codelicious"]

@@ -1,6 +1,6 @@
 # laravel-rust-coda
 
-Rust port of [`codelicious/php-coda-parser`](https://github.com/wimverstuyf/php-coda-parser) that parses Belgian CODA bank statements.
+Independent Rust implementation of the behaviour of [`codelicious/php-coda-parser`](https://github.com/wimverstuyf/php-coda-parser) for parsing Belgian CODA bank statements.
 
 Read complete statements with accounts, exact milliunit balances and grouped
 transactions, or inspect each of the 11 record types in file order. The
