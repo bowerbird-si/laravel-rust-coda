@@ -15,6 +15,7 @@ All parser entry points (`parse_file`, `parse_bytes`, `parse_str`, `parse_lines`
 
 - **Default maximum input size:** `16 MiB` (`16 * 1024 * 1024` bytes). Inputs exceeding the limit fail immediately with a typed `InputTooLarge` error before full buffering.
 - **Default maximum record count:** `100_000` non-empty records per parse call. Inputs exceeding the limit fail immediately with a typed `TooManyRecords` error so streaming readers cannot accumulate unbounded statement/transaction vectors.
+- **Line iterator cap:** An already-split iterator counts every item against a separate cap of the byte budget plus one. Empty items use neither encoded bytes nor the non-empty-record budget. The item cap bounds work even if empty items keep arriving.
 - **Linear time complexity:** Single $O(n)$ pass over records; no backtracking regular expressions or quadratic scans.
 
 ## 3. Threats and mitigations

@@ -42,3 +42,24 @@ fn long_reader_and_sensitive_errors_are_bounded() {
     assert_eq!(error, Err(Error::UnknownRecordType { line: 1 }));
     assert!(!format!("{error:?}").contains("PRIVATE"));
 }
+
+#[test]
+fn empty_line_iterators_stop_at_the_first_excess_item_in_both_views() {
+    let parser = Parser::new(Limits::new(0, 0));
+    let polls = std::cell::Cell::new(0);
+    let empty_lines = || std::iter::repeat_n("", 3).inspect(|_| polls.set(polls.get() + 1));
+
+    assert_eq!(
+        parser.parse_lines(empty_lines()),
+        Err(Error::TooManyLines { line: 2 })
+    );
+    assert_eq!(polls.get(), 2);
+
+    polls.set(0);
+    assert_eq!(
+        parser.parse_raw_lines(empty_lines()),
+        Err(Error::TooManyLines { line: 2 })
+    );
+    assert_eq!(polls.get(), 2);
+    assert_eq!(parser.parse_lines([""]), Err(Error::EmptyInput));
+}

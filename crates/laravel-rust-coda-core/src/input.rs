@@ -141,6 +141,7 @@ impl Parser {
     /// Parses already split UTF-8 lines into statements. PHP: simple line parser.
     ///
     /// Supply each record without a line ending. The byte limit counts the sum of line lengths.
+    /// A separate limit of `max_bytes + 1` items bounds runs of empty lines.
     ///
     /// # Errors
     ///
@@ -155,6 +156,7 @@ impl Parser {
     /// Parses already split UTF-8 lines into raw records. PHP: raw line parser.
     ///
     /// Supply each record without a line ending. The byte limit counts the sum of line lengths.
+    /// A separate limit of `max_bytes + 1` items bounds runs of empty lines.
     ///
     /// # Errors
     ///
@@ -213,7 +215,16 @@ impl Parser {
 
     fn lines<T: Output>(&self, lines: impl IntoIterator<Item = impl AsRef<str>>) -> Result<T::Value, Error> {
         let mut output = Bounded::<T>::new(self.limits);
+        // An empty iterator item costs no payload bytes or records. Bound
+        // physical items by the maximum that the same budget could separate
+        // with one-byte delimiters.
+        let max_lines = self.limits.max_bytes.saturating_add(1);
         for line in lines {
+            if output.line >= max_lines {
+                return Err(Error::TooManyLines {
+                    line: output.line.saturating_add(1),
+                });
+            }
             let line = line.as_ref();
             output.count_bytes(line.len())?;
             output.push(line)?;

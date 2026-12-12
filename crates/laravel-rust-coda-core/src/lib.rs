@@ -89,6 +89,11 @@ pub enum Error {
         /// One-based input line number.
         line: usize,
     },
+    /// A line iterator exceeded the maximum number of items.
+    TooManyLines {
+        /// One-based index of the first item beyond the limit.
+        line: usize,
+    },
     /// A record had a length other than 128 Unicode scalar values.
     InvalidLineLength {
         /// One-based input line number.
@@ -123,6 +128,9 @@ impl fmt::Display for Error {
             Self::EmptyInput => formatter.write_str("CODA input contains no records"),
             Self::InputTooLarge => formatter.write_str("CODA input exceeds the byte limit"),
             Self::TooManyRecords { line } => write!(formatter, "CODA record limit exceeded at line {line}"),
+            Self::TooManyLines { line } => {
+                write!(formatter, "CODA line iterator limit exceeded at line {line}")
+            }
             Self::InvalidLineLength { line } => write!(formatter, "CODA line {line} must be 128 characters"),
             Self::UnknownRecordType { line } => write!(formatter, "Unknown CODA record type at line {line}"),
             Self::InvalidField { line, field } => {

@@ -50,10 +50,13 @@ to the route as well.
 Files accept LF and CRLF. Each non-empty record must contain exactly 128
 characters. File and text limits count actual encoded bytes, including supplied
 line endings. Line iterators count the sum of the supplied UTF-8 line lengths.
+They also accept at most the byte limit plus one iterator item, including empty
+items.
 
 ## Handle failures
 
 - `Error::InputTooLarge` and `Error::TooManyRecords` mean the input exceeded a configured limit.
+- `Error::TooManyLines` means a line iterator exceeded its item limit.
 - `Error::EmptyInput`, `Error::InvalidLineLength` and `Error::UnknownRecordType` indicate input framing or record type problems.
 - `Error::InvalidField` indicates a malformed numeric field. `Error::InvalidDate` indicates an impossible calendar date, such as 31 February.
 - `Error::Io` carries only the I/O error kind. Read failures omit the upload file name and path.
