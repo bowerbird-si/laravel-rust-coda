@@ -6,6 +6,14 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-12
+
+### Changed
+
+- Describe both crates as independent implementations of the upstream PHP behaviour in the docs and registry metadata.
+- Adopt package kit v0.3.21.
+- Replay four PHP fixtures covering communication indicators, detail grouping, record 3.1 SEPA family, and short type 105 payloads.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added
