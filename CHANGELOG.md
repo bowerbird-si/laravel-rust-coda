@@ -6,6 +6,17 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-12
+
 ### Added
 
-- The package scaffold.
+- Parse Belgian CODA files as statements or as individual typed records in the framework-free core.
+- Assemble transaction groups and communications, including SEPA direct-debit details.
+- Keep balances and movement amounts in exact thousandths of the currency unit.
+- Register a configured parser in Laravel for Rust 0.3 and parse multipart uploads.
+
+### Security
+
+- Bound input bytes, non-empty records, and physical items from line iterators.
+- Reject impossible calendar dates with a typed error. PHP can roll such dates over to a different day.
+- Omit statement contents from parser errors and model debug output.

@@ -4,7 +4,7 @@ Install the adapter in your Laravel for Rust 0.3 application.
 
 ```toml
 [dependencies]
-laravel-rust-coda = { git = "https://github.com/bowerbird-si/laravel-rust-coda" }
+laravel-rust-coda = "0.1"
 ```
 
 The [quick start](https://github.com/bowerbird-si/laravel-rust-coda#quick-start)

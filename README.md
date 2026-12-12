@@ -1,7 +1,7 @@
 # laravel-rust-coda
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-coda/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-coda/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://github.com/bowerbird-si/laravel-rust-coda/blob/main/docs/index.md) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%2026%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-coda/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-coda/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-coda?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-coda) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-coda?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-coda) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%2026%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
 <!-- /kit:badges -->
 
 Rust port of [`codelicious/php-coda-parser`](https://github.com/wimverstuyf/php-coda-parser): parse Belgian CODA bank statement files into typed statements, accounts, transactions and messages.
@@ -9,13 +9,13 @@ Rust port of [`codelicious/php-coda-parser`](https://github.com/wimverstuyf/php-
 It aims to produce the same output as the PHP package on Laravel for Rust, and is tested against fixtures
 that PHP itself generates.
 
-**Status:** in development, not released yet.
+**Status:** alpha.
 
 ## Quick start
 
 ```toml
 [dependencies]
-laravel-rust-coda = { git = "https://github.com/bowerbird-si/laravel-rust-coda" }
+laravel-rust-coda = "0.1"
 ```
 
 ```rust
