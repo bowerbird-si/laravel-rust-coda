@@ -178,10 +178,10 @@ impl<'a> Fields<'a> {
     fn date(&self, start: usize, field: &'static str) -> Result<Date, Error> {
         let day = self.number(start, 2, field)?;
         let month = self.number(start + 2, 2, field)?;
-        let year: i32 = self.number(start + 4, 2, field)?;
-        chrono::NaiveDate::from_ymd_opt(2000 + year, month, day)
+        let year: i16 = self.number(start + 4, 2, field)?;
+        jiff::civil::Date::new(2000 + year, month, day)
             .map(Date)
-            .ok_or(Error::InvalidDate {
+            .map_err(|_| Error::InvalidDate {
                 line: self.line,
                 field,
             })

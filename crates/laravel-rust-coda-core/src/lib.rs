@@ -58,12 +58,12 @@ impl Amount {
 
 /// A calendar date formatted as YYYY-MM-DD. PHP: the date portion of a CODA DateTime.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub struct Date(chrono::NaiveDate);
+pub struct Date(jiff::civil::Date);
 
 impl Default for Date {
     /// The sentinel for a date absent from the statement, as in PHP.
     fn default() -> Self {
-        Self(chrono::NaiveDate::from_ymd_opt(1, 1, 1).unwrap_or_default())
+        Self(jiff::civil::date(1, 1, 1))
     }
 }
 

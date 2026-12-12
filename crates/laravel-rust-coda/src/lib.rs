@@ -118,3 +118,12 @@ async fn parse_on_worker<T: Send + 'static>(
         .await
         .map_err(|_| Error::Io(ErrorKind::Other))?
 }
+
+/// Returns the version of the Laravel adapter.
+///
+/// ```
+/// assert_eq!(laravel_rust_coda::version(), env!("CARGO_PKG_VERSION"));
+/// ```
+pub fn version() -> &'static str {
+    env!("CARGO_PKG_VERSION")
+}
