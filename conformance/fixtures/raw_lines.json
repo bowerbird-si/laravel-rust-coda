@@ -1,0 +1,436 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "codelicious/php-coda-parser": "v2.8"
+        }
+    },
+    "group": "raw_lines",
+    "cases": [
+        {
+            "id": "raw-basic-single-statement",
+            "out": {
+                "ok": true,
+                "lines": [
+                    {
+                        "type": 0,
+                        "creation_date": "2026-03-15",
+                        "bank_id": "000",
+                        "is_duplicate": true,
+                        "application_code": "05",
+                        "file_reference": "FILE000001",
+                        "account_name": "EXAMPLE CORP",
+                        "account_bic": "TESTBEBB",
+                        "company_id": "00000000000",
+                        "external_app_code": "00000",
+                        "transaction_reference": "TXREF00000000001",
+                        "related_reference": "RELREF0000000001",
+                        "version_code": "2"
+                    },
+                    {
+                        "type": 10,
+                        "paper_statement_seq": 1,
+                        "statement_seq": 1,
+                        "account_type": "2",
+                        "is_iban": true,
+                        "account_number": "BE00000000000000               ",
+                        "currency": "EUR",
+                        "country": "BE",
+                        "account_name": "EXAMPLE CORP",
+                        "account_description": "MAIN OPERATING ACCOUNT",
+                        "balance": 1250.5,
+                        "date": "2026-03-14"
+                    },
+                    {
+                        "type": 21,
+                        "seq": 1,
+                        "detail": 0,
+                        "bank_reference": "BANKREF00000000000001",
+                        "amount": 500.25,
+                        "valuta_date": "2026-03-15",
+                        "transaction_date": "2026-03-15",
+                        "statement_seq": 1,
+                        "globalization_code": 0,
+                        "message": "PAYMENT FOR ORDER 100 ",
+                        "structured_type": null,
+                        "structured_message": null
+                    },
+                    {
+                        "type": 22,
+                        "seq": 1,
+                        "detail": 0,
+                        "message": " CONTINUED HERE ",
+                        "client_reference": "CUST-REF-001",
+                        "other_bic": "EXMPBEBB",
+                        "category_purpose": "SUPP",
+                        "purpose": "GDDS",
+                        "iso_reason_return_code": "AC01"
+                    },
+                    {
+                        "type": 23,
+                        "seq": 1,
+                        "detail": 0,
+                        "other_account_full": "BE00000000000001 EUR",
+                        "other_name": "JANE VAN PLACEHOLDER",
+                        "message": " END "
+                    },
+                    {
+                        "type": 21,
+                        "seq": 2,
+                        "detail": 0,
+                        "bank_reference": "BANKREF00000000000001",
+                        "amount": -2000.75,
+                        "valuta_date": "2026-03-15",
+                        "transaction_date": "2026-03-15",
+                        "statement_seq": 1,
+                        "globalization_code": 0,
+                        "message": null,
+                        "structured_type": "101",
+                        "structured_message": "000000000123"
+                    },
+                    {
+                        "type": 23,
+                        "seq": 2,
+                        "detail": 0,
+                        "other_account_full": "BE00000000000002 EUR",
+                        "other_name": "ACME SUPPLIER NV",
+                        "message": ""
+                    },
+                    {
+                        "type": 40,
+                        "seq": 1,
+                        "detail": 0,
+                        "content": " FIRST FREE MESSAGE "
+                    },
+                    {
+                        "type": 40,
+                        "seq": 2,
+                        "detail": 0,
+                        "content": " SECOND FREE MESSAGE "
+                    },
+                    {
+                        "type": 80,
+                        "statement_seq": 1,
+                        "account_full": "BE00000000000000                  EUR",
+                        "balance": -250,
+                        "date": "2026-03-15"
+                    },
+                    {
+                        "type": 90,
+                        "debet_amount": 2000.75,
+                        "credit_amount": 500.25
+                    }
+                ]
+            }
+        },
+        {
+            "id": "raw-structured-messages",
+            "out": {
+                "ok": true,
+                "lines": [
+                    {
+                        "type": 0,
+                        "creation_date": "2026-03-15",
+                        "bank_id": "000",
+                        "is_duplicate": false,
+                        "application_code": "05",
+                        "file_reference": "STRUCT0001",
+                        "account_name": "EXAMPLE CORP",
+                        "account_bic": "TESTBEBB",
+                        "company_id": "00000000000",
+                        "external_app_code": "00000",
+                        "transaction_reference": "TXREF00000000001",
+                        "related_reference": "RELREF0000000001",
+                        "version_code": "2"
+                    },
+                    {
+                        "type": 10,
+                        "paper_statement_seq": 1,
+                        "statement_seq": 1,
+                        "account_type": "2",
+                        "is_iban": true,
+                        "account_number": "BE00000000000000               ",
+                        "currency": "EUR",
+                        "country": "BE",
+                        "account_name": "EXAMPLE CORP",
+                        "account_description": "MAIN OPERATING ACCOUNT",
+                        "balance": 1250,
+                        "date": "2026-03-14"
+                    },
+                    {
+                        "type": 21,
+                        "seq": 1,
+                        "detail": 0,
+                        "bank_reference": "BANKREF00000000000001",
+                        "amount": 500,
+                        "valuta_date": "2026-03-15",
+                        "transaction_date": "2026-03-15",
+                        "statement_seq": 1,
+                        "globalization_code": 0,
+                        "message": null,
+                        "structured_type": "101",
+                        "structured_message": "123456789012"
+                    },
+                    {
+                        "type": 21,
+                        "seq": 2,
+                        "detail": 0,
+                        "bank_reference": "BANKREF00000000000001",
+                        "amount": 500,
+                        "valuta_date": "2026-03-15",
+                        "transaction_date": "2026-03-15",
+                        "statement_seq": 1,
+                        "globalization_code": 0,
+                        "message": null,
+                        "structured_type": "102",
+                        "structured_message": "987654321098"
+                    },
+                    {
+                        "type": 21,
+                        "seq": 3,
+                        "detail": 0,
+                        "bank_reference": "BANKREF00000000000001",
+                        "amount": 500,
+                        "valuta_date": "2026-03-15",
+                        "transaction_date": "2026-03-15",
+                        "statement_seq": 1,
+                        "globalization_code": 0,
+                        "message": "",
+                        "structured_type": null,
+                        "structured_message": null
+                    },
+                    {
+                        "type": 31,
+                        "seq": 3,
+                        "detail": 0,
+                        "bank_reference": "BANKREF00000000000001",
+                        "message": null,
+                        "structured_type": "105",
+                        "structured_message": "112233445566"
+                    },
+                    {
+                        "type": 21,
+                        "seq": 4,
+                        "detail": 0,
+                        "bank_reference": "BANKREF00000000000001",
+                        "amount": 500,
+                        "valuta_date": "2026-03-15",
+                        "transaction_date": "2026-03-15",
+                        "statement_seq": 1,
+                        "globalization_code": 0,
+                        "message": null,
+                        "structured_type": "127",
+                        "structured_message": ""
+                    },
+                    {
+                        "type": 21,
+                        "seq": 5,
+                        "detail": 0,
+                        "bank_reference": "BANKREF00000000000001",
+                        "amount": 500,
+                        "valuta_date": "2026-03-15",
+                        "transaction_date": "2026-03-15",
+                        "statement_seq": 1,
+                        "globalization_code": 0,
+                        "message": null,
+                        "structured_type": "127",
+                        "structured_message": ""
+                    },
+                    {
+                        "type": 21,
+                        "seq": 6,
+                        "detail": 0,
+                        "bank_reference": "BANKREF00000000000001",
+                        "amount": 500,
+                        "valuta_date": "2026-03-15",
+                        "transaction_date": "2026-03-15",
+                        "statement_seq": 1,
+                        "globalization_code": 0,
+                        "message": null,
+                        "structured_type": "108",
+                        "structured_message": ""
+                    },
+                    {
+                        "type": 80,
+                        "statement_seq": 1,
+                        "account_full": "BE00000000000000                  EUR",
+                        "balance": 1750,
+                        "date": "2026-03-15"
+                    },
+                    {
+                        "type": 90,
+                        "debet_amount": 0,
+                        "credit_amount": 500
+                    }
+                ]
+            }
+        },
+        {
+            "id": "raw-info-fallback",
+            "out": {
+                "ok": true,
+                "lines": [
+                    {
+                        "type": 0,
+                        "creation_date": "2026-03-15",
+                        "bank_id": "000",
+                        "is_duplicate": false,
+                        "application_code": "05",
+                        "file_reference": "INFOMSG001",
+                        "account_name": "EXAMPLE CORP",
+                        "account_bic": "TESTBEBB",
+                        "company_id": "00000000000",
+                        "external_app_code": "00000",
+                        "transaction_reference": "TXREF00000000001",
+                        "related_reference": "RELREF0000000001",
+                        "version_code": "2"
+                    },
+                    {
+                        "type": 10,
+                        "paper_statement_seq": 1,
+                        "statement_seq": 1,
+                        "account_type": "2",
+                        "is_iban": true,
+                        "account_number": "BE00000000000000               ",
+                        "currency": "EUR",
+                        "country": "BE",
+                        "account_name": "EXAMPLE CORP",
+                        "account_description": "MAIN OPERATING ACCOUNT",
+                        "balance": 1250,
+                        "date": "2026-03-14"
+                    },
+                    {
+                        "type": 21,
+                        "seq": 1,
+                        "detail": 0,
+                        "bank_reference": "BANKREF00000000000001",
+                        "amount": 500,
+                        "valuta_date": "2026-03-15",
+                        "transaction_date": "2026-03-15",
+                        "statement_seq": 1,
+                        "globalization_code": 0,
+                        "message": "",
+                        "structured_type": null,
+                        "structured_message": null
+                    },
+                    {
+                        "type": 22,
+                        "seq": 1,
+                        "detail": 0,
+                        "message": "",
+                        "client_reference": "CLIENT-REF-99",
+                        "other_bic": "",
+                        "category_purpose": "",
+                        "purpose": "",
+                        "iso_reason_return_code": ""
+                    },
+                    {
+                        "type": 31,
+                        "seq": 1,
+                        "detail": 0,
+                        "bank_reference": "BANKREF00000000000001",
+                        "message": "INFO PART 1 ",
+                        "structured_type": null,
+                        "structured_message": null
+                    },
+                    {
+                        "type": 32,
+                        "seq": 1,
+                        "detail": 0,
+                        "message": " INFO PART 2 "
+                    },
+                    {
+                        "type": 33,
+                        "seq": 1,
+                        "detail": 0,
+                        "message": " INFO PART 3 "
+                    },
+                    {
+                        "type": 21,
+                        "seq": 2,
+                        "detail": 0,
+                        "bank_reference": "BANKREF00000000000001",
+                        "amount": 500,
+                        "valuta_date": "2026-03-15",
+                        "transaction_date": "2026-03-15",
+                        "statement_seq": 1,
+                        "globalization_code": 0,
+                        "message": "DIRECT NOTE ",
+                        "structured_type": null,
+                        "structured_message": null
+                    },
+                    {
+                        "type": 23,
+                        "seq": 2,
+                        "detail": 0,
+                        "other_account_full": "BE00000000000009",
+                        "other_name": "NO CURRENCY PARTY",
+                        "message": ""
+                    },
+                    {
+                        "type": 80,
+                        "statement_seq": 1,
+                        "account_full": "BE00000000000000                  EUR",
+                        "balance": 1750,
+                        "date": "2026-03-15"
+                    },
+                    {
+                        "type": 90,
+                        "debet_amount": 0,
+                        "credit_amount": 500
+                    }
+                ]
+            }
+        },
+        {
+            "id": "raw-parse-lines-basic",
+            "out": {
+                "ok": true,
+                "lines": [
+                    {
+                        "type": 0,
+                        "creation_date": "2026-03-15",
+                        "bank_id": "000",
+                        "is_duplicate": false,
+                        "application_code": "05",
+                        "file_reference": "FILE000001",
+                        "account_name": "EXAMPLE CORP",
+                        "account_bic": "TESTBEBB",
+                        "company_id": "00000000000",
+                        "external_app_code": "00000",
+                        "transaction_reference": "TXREF00000000001",
+                        "related_reference": "RELREF0000000001",
+                        "version_code": "2"
+                    },
+                    {
+                        "type": 10,
+                        "paper_statement_seq": 1,
+                        "statement_seq": 1,
+                        "account_type": "2",
+                        "is_iban": true,
+                        "account_number": "BE00000000000000               ",
+                        "currency": "EUR",
+                        "country": "BE",
+                        "account_name": "EXAMPLE CORP",
+                        "account_description": "MAIN OPERATING ACCOUNT",
+                        "balance": 1250,
+                        "date": "2026-03-14"
+                    },
+                    {
+                        "type": 80,
+                        "statement_seq": 1,
+                        "account_full": "BE00000000000000                  EUR",
+                        "balance": 1750,
+                        "date": "2026-03-15"
+                    },
+                    {
+                        "type": 90,
+                        "debet_amount": 0,
+                        "credit_amount": 500
+                    }
+                ]
+            }
+        }
+    ]
+}

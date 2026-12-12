@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "id": "raw-basic-single-statement",
+      "fn": "raw_parse_file",
+      "file": "coda/basic-single-statement.cod"
+    },
+    {
+      "id": "raw-structured-messages",
+      "fn": "raw_parse_file",
+      "file": "coda/structured-messages.cod"
+    },
+    {
+      "id": "raw-info-fallback",
+      "fn": "raw_parse_file",
+      "file": "coda/info-fallback-and-messages.cod"
+    },
+    {
+      "id": "raw-parse-lines-basic",
+      "fn": "raw_parse_lines",
+      "lines": [
+        "0000015032600005        FILE000001EXAMPLE CORP              TESTBEBB   00000000000 00000TXREF00000000001RELREF0000000001       2",
+        "12001BE00000000000000                  EUR0000000001250000140326EXAMPLE CORP              MAIN OPERATING ACCOUNT             001",
+        "8001BE00000000000000                  EUR0000000001750000150326                                                                 ",
+        "9               000008000000000000000000000000500000                                                                           2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,696 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "codelicious/php-coda-parser": "v2.8"
+        }
+    },
+    "group": "statements",
+    "cases": [
+        {
+            "id": "basic-single-statement",
+            "out": {
+                "ok": true,
+                "statements": [
+                    {
+                        "date": "2026-03-15",
+                        "new_date": "2026-03-15",
+                        "sequence_number": "1",
+                        "initial_balance": 1250.5,
+                        "new_balance": -250,
+                        "informational_message": "FIRST FREE MESSAGE SECOND FREE MESSAGE",
+                        "account": {
+                            "name": "EXAMPLE CORP",
+                            "bic": "TESTBEBB",
+                            "company_identification_number": "00000000000",
+                            "number": "BE00000000000000               ",
+                            "currency_code": "EUR",
+                            "country_code": "BE",
+                            "description": "MAIN OPERATING ACCOUNT"
+                        },
+                        "transactions": [
+                            {
+                                "account": {
+                                    "name": "JANE VAN PLACEHOLDER",
+                                    "bic": "EXMPBEBB",
+                                    "number": "BE00000000000001",
+                                    "currency_code": "EUR"
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 1,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 500.25,
+                                "message": "PAYMENT FOR ORDER 100  CONTINUED HERE  END",
+                                "structured_message": "",
+                                "client_reference": "CUST-REF-001",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            },
+                            {
+                                "account": {
+                                    "name": "ACME SUPPLIER NV",
+                                    "bic": "",
+                                    "number": "BE00000000000002",
+                                    "currency_code": "EUR"
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 2,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": -2000.75,
+                                "message": "",
+                                "structured_message": "000000000123",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "account-structures-multi-statement",
+            "out": {
+                "ok": true,
+                "statements": [
+                    {
+                        "date": "2026-03-15",
+                        "new_date": "2026-03-15",
+                        "sequence_number": "10",
+                        "initial_balance": 1250,
+                        "new_balance": 1750,
+                        "informational_message": "",
+                        "account": {
+                            "name": "BBAN HOLDER",
+                            "bic": "TESTBEBB",
+                            "company_identification_number": "00000000000",
+                            "number": "000000000000",
+                            "currency_code": "EUR",
+                            "country_code": "BE",
+                            "description": "MAIN OPERATING ACCOUNT"
+                        },
+                        "transactions": []
+                    },
+                    {
+                        "date": "2026-03-15",
+                        "new_date": "2026-03-15",
+                        "sequence_number": "11",
+                        "initial_balance": 1250,
+                        "new_balance": 1750,
+                        "informational_message": "",
+                        "account": {
+                            "name": "FOREIGN HOLDER",
+                            "bic": "TESTBEBB",
+                            "company_identification_number": "00000000000",
+                            "number": "FORACC0000000001                  ",
+                            "currency_code": "USD",
+                            "country_code": "",
+                            "description": "MAIN OPERATING ACCOUNT"
+                        },
+                        "transactions": []
+                    },
+                    {
+                        "date": "2026-03-15",
+                        "new_date": "2026-03-15",
+                        "sequence_number": "12",
+                        "initial_balance": 1250,
+                        "new_balance": 1750,
+                        "informational_message": "",
+                        "account": {
+                            "name": "BE IBAN HOLDER",
+                            "bic": "TESTBEBB",
+                            "company_identification_number": "00000000000",
+                            "number": "BE00000000000000               ",
+                            "currency_code": "EUR",
+                            "country_code": "BE",
+                            "description": "MAIN OPERATING ACCOUNT"
+                        },
+                        "transactions": []
+                    },
+                    {
+                        "date": "2026-03-15",
+                        "new_date": "2026-03-15",
+                        "sequence_number": "13",
+                        "initial_balance": 1250,
+                        "new_balance": 1750,
+                        "informational_message": "",
+                        "account": {
+                            "name": "FR IBAN HOLDER",
+                            "bic": "TESTBEBB",
+                            "company_identification_number": "00000000000",
+                            "number": "FR0000000000000000000000000       ",
+                            "currency_code": "EUR",
+                            "country_code": "",
+                            "description": "MAIN OPERATING ACCOUNT"
+                        },
+                        "transactions": []
+                    }
+                ]
+            }
+        },
+        {
+            "id": "structured-messages-and-sepa",
+            "out": {
+                "ok": true,
+                "statements": [
+                    {
+                        "date": "2026-03-15",
+                        "new_date": "2026-03-15",
+                        "sequence_number": "1",
+                        "initial_balance": 1250,
+                        "new_balance": 1750,
+                        "informational_message": "",
+                        "account": {
+                            "name": "EXAMPLE CORP",
+                            "bic": "TESTBEBB",
+                            "company_identification_number": "00000000000",
+                            "number": "BE00000000000000               ",
+                            "currency_code": "EUR",
+                            "country_code": "BE",
+                            "description": "MAIN OPERATING ACCOUNT"
+                        },
+                        "transactions": [
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 1,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 500,
+                                "message": "",
+                                "structured_message": "123456789012",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            },
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 2,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 500,
+                                "message": "",
+                                "structured_message": "987654321098",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            },
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 3,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 500,
+                                "message": "",
+                                "structured_message": "112233445566",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            },
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 4,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 500,
+                                "message": "",
+                                "structured_message": "",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "05",
+                                    "operation": "03",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": {
+                                    "settlement_date": "2026-03-15",
+                                    "type": 1,
+                                    "scheme": 2,
+                                    "paid_reason": 0,
+                                    "creditor_identification_code": "BE00ZZZ0000000000",
+                                    "mandate_reference": "MANDAT"
+                                }
+                            },
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 5,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 500,
+                                "message": "",
+                                "structured_message": "",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "03",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            },
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 6,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 500,
+                                "message": "",
+                                "structured_message": "",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "info-fallback-and-messages",
+            "out": {
+                "ok": true,
+                "statements": [
+                    {
+                        "date": "2026-03-15",
+                        "new_date": "2026-03-15",
+                        "sequence_number": "1",
+                        "initial_balance": 1250,
+                        "new_balance": 1750,
+                        "informational_message": "",
+                        "account": {
+                            "name": "EXAMPLE CORP",
+                            "bic": "TESTBEBB",
+                            "company_identification_number": "00000000000",
+                            "number": "BE00000000000000               ",
+                            "currency_code": "EUR",
+                            "country_code": "BE",
+                            "description": "MAIN OPERATING ACCOUNT"
+                        },
+                        "transactions": [
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 1,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 500,
+                                "message": "CLIENT-REF-99 INFO PART 1  INFO PART 2  INFO PART 3",
+                                "structured_message": "",
+                                "client_reference": "CLIENT-REF-99",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            },
+                            {
+                                "account": {
+                                    "name": "NO CURRENCY PARTY",
+                                    "bic": "",
+                                    "number": "BE00000000000009",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 2,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 500,
+                                "message": "DIRECT NOTE",
+                                "structured_message": "",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "globalization-and-collective",
+            "out": {
+                "ok": true,
+                "statements": [
+                    {
+                        "date": "2026-03-15",
+                        "new_date": "2026-03-15",
+                        "sequence_number": "1",
+                        "initial_balance": 1250,
+                        "new_balance": 1750,
+                        "informational_message": "",
+                        "account": {
+                            "name": "EXAMPLE CORP",
+                            "bic": "TESTBEBB",
+                            "company_identification_number": "00000000000",
+                            "number": "BE00000000000000               ",
+                            "currency_code": "EUR",
+                            "country_code": "BE",
+                            "description": "MAIN OPERATING ACCOUNT"
+                        },
+                        "transactions": [
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 1,
+                                "transaction_sequence_detail": 1,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 100,
+                                "message": "DETAIL ONE",
+                                "structured_message": "",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "5",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            },
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 1,
+                                "transaction_sequence_detail": 2,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 200,
+                                "message": "DETAIL TWO",
+                                "structured_message": "",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "5",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            },
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 2,
+                                "transaction_sequence_detail": 1,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 400,
+                                "message": "COLLECTIVE DETAIL",
+                                "structured_message": "",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "07",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            },
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 3,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 150,
+                                "message": "STANDALONE GLOBAL",
+                                "structured_message": "",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "1",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "latin1-file-encoding",
+            "out": {
+                "ok": true,
+                "statements": [
+                    {
+                        "date": "2026-03-15",
+                        "new_date": "2026-03-15",
+                        "sequence_number": "1",
+                        "initial_balance": 1250,
+                        "new_balance": 1750,
+                        "informational_message": "",
+                        "account": {
+                            "name": "CAFÉ DE LA GARE",
+                            "bic": "TESTBEBB",
+                            "company_identification_number": "00000000000",
+                            "number": "BE00000000000000               ",
+                            "currency_code": "EUR",
+                            "country_code": "BE",
+                            "description": "COMPTE COURANT ÉTÉ"
+                        },
+                        "transactions": [
+                            {
+                                "account": {
+                                    "name": "FRANÇOIS MÜLLER",
+                                    "bic": "",
+                                    "number": "BE00000000000005",
+                                    "currency_code": "EUR"
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 1,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 500,
+                                "message": "RÉFÉRENCE FACTURE N° 42",
+                                "structured_message": "",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "missing-optional-records",
+            "out": {
+                "ok": true,
+                "statements": [
+                    {
+                        "date": "0001-01-01",
+                        "new_date": "0001-01-01",
+                        "sequence_number": "5",
+                        "initial_balance": 100,
+                        "new_balance": 0,
+                        "informational_message": "",
+                        "account": {
+                            "name": "EXAMPLE CORP",
+                            "bic": "",
+                            "company_identification_number": "",
+                            "number": "BE00000000000000               ",
+                            "currency_code": "EUR",
+                            "country_code": "BE",
+                            "description": "MAIN OPERATING ACCOUNT"
+                        },
+                        "transactions": [
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 1,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 500,
+                                "message": "ONLY MOVEMENT",
+                                "structured_message": "",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "parse-lines-utf8-skips-empty",
+            "out": {
+                "ok": true,
+                "statements": [
+                    {
+                        "date": "2026-03-15",
+                        "new_date": "2026-03-15",
+                        "sequence_number": "1",
+                        "initial_balance": 1250,
+                        "new_balance": 1750,
+                        "informational_message": "",
+                        "account": {
+                            "name": "CAFÉ UTF8",
+                            "bic": "TESTBEBB",
+                            "company_identification_number": "00000000000",
+                            "number": "BE00000000000000               ",
+                            "currency_code": "EUR",
+                            "country_code": "BE",
+                            "description": "MAIN OPERATING ACCOUNT"
+                        },
+                        "transactions": [
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 1,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 500,
+                                "message": "UTF8 RÉFÉRENCE",
+                                "structured_message": "",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}

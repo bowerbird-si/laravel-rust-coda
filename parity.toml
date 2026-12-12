@@ -11,8 +11,8 @@ url = "https://github.com/wimverstuyf/php-coda-parser"
 
 [environment]
 # The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
-image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
-php = "8.4"
+image = "dunglas/frankenphp:1.13.1-php8.5-bookworm@sha256:0e36938ef0ec00d872c1cbadecf3fdcea15e445b9d86e0f2fc8ab07ed17686de"
+php = "8.5"
 
 [environment.packages]
 "codelicious/php-coda-parser" = "v2.8"
@@ -23,19 +23,261 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 22
 source = "self"
 
 [parity]
 level = "partial"
 verified = 2026-12-12
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# One row per upstream ability. A row written by the spec writer starts `planned` or `diverged`;
+# the implementer moves a planned row to `covered` and adds its Rust tests next to the fixture cases.
+# The spec is design/SPEC.md; the fixture contract is its section 7.
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of codelicious/php-coda-parser"
+id = "parser.parse-file"
+upstream = "Parser::parseFile($codaFile)"
 status = "planned"
 core = true
+tests = [
+    "conformance/fixtures/statements.json#basic-single-statement",
+    "conformance/fixtures/statements.json#latin1-file-encoding",
+]
+
+[[ability]]
+id = "parser.parse-lines"
+upstream = "Parser::parse($codaLines)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/statements.json#parse-lines-utf8-skips-empty",
+    "conformance/fixtures/errors.json#error-empty-lines",
+    "conformance/fixtures/errors.json#error-only-blank-lines",
+]
+
+[[ability]]
+id = "parser.multi-statement"
+upstream = "Parser::groupTransactionsPerStatement($lines)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/statements.json#account-structures-multi-statement",
+]
+
+[[ability]]
+id = "lines-parser.parse-file"
+upstream = "LinesParser::parseFile($codaFile)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "conformance/fixtures/raw_lines.json#raw-structured-messages",
+    "conformance/fixtures/raw_lines.json#raw-info-fallback",
+]
+
+[[ability]]
+id = "lines-parser.parse-lines"
+upstream = "LinesParser::parse($codaLines)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/raw_lines.json#raw-parse-lines-basic",
+    "conformance/fixtures/errors.json#error-raw-empty-lines",
+    "conformance/fixtures/errors.json#error-raw-unknown-record",
+]
+
+[[ability]]
+id = "record.identification"
+upstream = "IdentificationLineParser (Record 0)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "conformance/fixtures/statements.json#basic-single-statement",
+]
+
+[[ability]]
+id = "record.initial-state"
+upstream = "InitialStateLineParser (Record 1)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "conformance/fixtures/statements.json#account-structures-multi-statement",
+]
+
+[[ability]]
+id = "record.transaction-part-1"
+upstream = "TransactionPart1LineParser (Record 2.1)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "conformance/fixtures/statements.json#basic-single-statement",
+]
+
+[[ability]]
+id = "record.transaction-part-2"
+upstream = "TransactionPart2LineParser (Record 2.2)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "conformance/fixtures/statements.json#basic-single-statement",
+]
+
+[[ability]]
+id = "record.transaction-part-3"
+upstream = "TransactionPart3LineParser (Record 2.3)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "conformance/fixtures/statements.json#info-fallback-and-messages",
+]
+
+[[ability]]
+id = "record.information-part-1"
+upstream = "InformationPart1LineParser (Record 3.1)"
+status = "planned"
+core = false
+tests = [
+    "conformance/fixtures/raw_lines.json#raw-structured-messages",
+    "conformance/fixtures/raw_lines.json#raw-info-fallback",
+]
+
+[[ability]]
+id = "record.information-part-2"
+upstream = "InformationPart2LineParser (Record 3.2)"
+status = "planned"
+core = false
+tests = [
+    "conformance/fixtures/raw_lines.json#raw-info-fallback",
+]
+
+[[ability]]
+id = "record.information-part-3"
+upstream = "InformationPart3LineParser (Record 3.3)"
+status = "planned"
+core = false
+tests = [
+    "conformance/fixtures/raw_lines.json#raw-info-fallback",
+]
+
+[[ability]]
+id = "record.free-message"
+upstream = "MessageLineParser (Record 4)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "conformance/fixtures/statements.json#basic-single-statement",
+]
+
+[[ability]]
+id = "record.new-state"
+upstream = "NewStateLineParser (Record 8)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "conformance/fixtures/statements.json#basic-single-statement",
+]
+
+[[ability]]
+id = "record.end-summary"
+upstream = "EndSummaryLineParser (Record 9)"
+status = "planned"
+core = false
+tests = [
+    "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+]
+
+[[ability]]
+id = "account.structures"
+upstream = "Account number structures 0 (BBAN), 1 (Foreign), 2 (BE IBAN), 3 (Foreign IBAN)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/statements.json#account-structures-multi-statement",
+]
+
+[[ability]]
+id = "account.other-party"
+upstream = "AccountOtherPartyParser (counterparty account, BIC, name, currency split)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/statements.json#basic-single-statement",
+    "conformance/fixtures/statements.json#info-fallback-and-messages",
+]
+
+[[ability]]
+id = "value.amount-and-sign"
+upstream = "Amount (signed 16-digit and unsigned 15-digit thousandths)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/statements.json#basic-single-statement",
+    "conformance/fixtures/errors.json#error-non-digit-amount",
+]
+
+[[ability]]
+id = "value.date"
+upstream = "Date (DDMMYY -> 20YY-MM-DD and 0001-01-01 defaults)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/statements.json#basic-single-statement",
+    "conformance/fixtures/statements.json#missing-optional-records",
+    "conformance/fixtures/errors.json#error-non-digit-date",
+]
+
+[[ability]]
+id = "value.structured-message"
+upstream = "StructuredMessage (types 101, 102, 105, and unknown types)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/statements.json#structured-messages-and-sepa",
+]
+
+[[ability]]
+id = "value.sepa-direct-debit"
+upstream = "SepaDirectDebit (structured type 127 with transaction family 05)"
+status = "planned"
+core = false
+tests = [
+    "conformance/fixtures/statements.json#structured-messages-and-sepa",
+]
+
+[[ability]]
+id = "message.assembly-and-fallback"
+upstream = "TransactionParser::constructMessage (2.1-2.3 concatenation, client ref + 3.1-3.3 fallback, space normalization)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/statements.json#basic-single-statement",
+    "conformance/fixtures/statements.json#info-fallback-and-messages",
+]
+
+[[ability]]
+id = "transaction.globalization-filter"
+upstream = "StatementParser::groupTransactions and TransactionParser::filter (globalized & collective operations)"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/statements.json#globalization-and-collective",
+]
+
+[[ability]]
+id = "validation.line-and-fields"
+upstream = "Line length (128 chars), unknown record codes, and numeric field validation"
+status = "planned"
+core = true
+tests = [
+    "conformance/fixtures/errors.json#error-line-too-short",
+    "conformance/fixtures/errors.json#error-line-too-long",
+    "conformance/fixtures/errors.json#error-unknown-record-type",
+    "conformance/fixtures/errors.json#error-non-digit-txcode",
+]

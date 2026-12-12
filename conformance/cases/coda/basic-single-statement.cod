@@ -1,0 +1,11 @@
+0000015032600005D       FILE000001EXAMPLE CORP              TESTBEBB   00000000000 00000TXREF00000000001RELREF0000000001       2
+12001BE00000000000000                  EUR0000000001250500140326EXAMPLE CORP              MAIN OPERATING ACCOUNT             001
+2100010000BANKREF000000000000010000000000500250150326001010000PAYMENT FOR ORDER 100                                1503260010000
+2200010000  CONTINUED HERE                                     CUST-REF-001                       EXMPBEBB       AC01SUPPGDDS   
+2300010000BE00000000000001 EUR                 JANE VAN PLACEHOLDER                 END                                         
+2100020000BANKREF000000000000011000000002000750150326001010001101000000000123                                      1503260010000
+2300020000BE00000000000002 EUR                 ACME SUPPLIER NV                                                                 
+4 00010000                        FIRST FREE MESSAGE                                                                            
+4 00020000                        SECOND FREE MESSAGE                                                                           
+8001BE00000000000000                  EUR1000000000250000150326                                                                 
+9               000009000000002000750000000000500250                                                                           2

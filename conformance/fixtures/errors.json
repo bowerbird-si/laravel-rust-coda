@@ -1,0 +1,92 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "codelicious/php-coda-parser": "v2.8"
+        }
+    },
+    "group": "errors",
+    "cases": [
+        {
+            "id": "error-empty-lines",
+            "out": {
+                "ok": false,
+                "error_class": "Exception",
+                "error_message": "No data given"
+            }
+        },
+        {
+            "id": "error-only-blank-lines",
+            "out": {
+                "ok": false,
+                "error_class": "Exception",
+                "error_message": "No data given"
+            }
+        },
+        {
+            "id": "error-line-too-short",
+            "out": {
+                "ok": false,
+                "error_class": "Exception",
+                "error_message": "Could not parse"
+            }
+        },
+        {
+            "id": "error-line-too-long",
+            "out": {
+                "ok": false,
+                "error_class": "Exception",
+                "error_message": "Could not parse"
+            }
+        },
+        {
+            "id": "error-unknown-record-type",
+            "out": {
+                "ok": false,
+                "error_class": "Exception",
+                "error_message": "Could not parse"
+            }
+        },
+        {
+            "id": "error-non-digit-date",
+            "out": {
+                "ok": false,
+                "error_class": "Codelicious\\Coda\\Exceptions\\InvalidValueException",
+                "error_message": "Value \"ABCDEF\" is invalid for Date (Should contain only numeric values)"
+            }
+        },
+        {
+            "id": "error-non-digit-amount",
+            "out": {
+                "ok": false,
+                "error_class": "Codelicious\\Coda\\Exceptions\\InvalidValueException",
+                "error_message": "Value \"000000000000ABCD\" is invalid for Amount (Should contain only numeric values)"
+            }
+        },
+        {
+            "id": "error-non-digit-txcode",
+            "out": {
+                "ok": false,
+                "error_class": "Codelicious\\Coda\\Exceptions\\InvalidValueException",
+                "error_message": "Value \"0010ABCD\" is invalid for TransactionCode (Should contain only numeric values)"
+            }
+        },
+        {
+            "id": "error-raw-empty-lines",
+            "out": {
+                "ok": false,
+                "error_class": "Exception",
+                "error_message": "No data given"
+            }
+        },
+        {
+            "id": "error-raw-unknown-record",
+            "out": {
+                "ok": false,
+                "error_class": "Exception",
+                "error_message": "Could not parse"
+            }
+        }
+    ]
+}

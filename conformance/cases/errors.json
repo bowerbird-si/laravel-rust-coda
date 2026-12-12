@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "id": "error-empty-lines",
+      "fn": "parse_lines",
+      "lines": []
+    },
+    {
+      "id": "error-only-blank-lines",
+      "fn": "parse_lines",
+      "lines": [
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "error-line-too-short",
+      "fn": "parse_lines",
+      "lines": [
+        "0000015032600005        FILE000001EXAMPLE CORP              TESTBEBB   00000000000 00000TXREF00000000001RELREF0000000001       "
+      ]
+    },
+    {
+      "id": "error-line-too-long",
+      "fn": "parse_lines",
+      "lines": [
+        "0000015032600005        FILE000001EXAMPLE CORP              TESTBEBB   00000000000 00000TXREF00000000001RELREF0000000001       2 "
+      ]
+    },
+    {
+      "id": "error-unknown-record-type",
+      "fn": "parse_lines",
+      "lines": [
+        "7                                                                                                                               "
+      ]
+    },
+    {
+      "id": "error-non-digit-date",
+      "fn": "parse_lines",
+      "lines": [
+        "00000ABCDEF00005        FILE000001EXAMPLE CORP              TESTBEBB   00000000000 00000TXREF00000000001RELREF0000000001       2"
+      ]
+    },
+    {
+      "id": "error-non-digit-amount",
+      "fn": "parse_lines",
+      "lines": [
+        "12001BE00000000000000                  EUR000000000000ABCD140326EXAMPLE CORP              MAIN OPERATING ACCOUNT             001"
+      ]
+    },
+    {
+      "id": "error-non-digit-txcode",
+      "fn": "parse_lines",
+      "lines": [
+        "2100010000BANKREF0000000000000100000000005000001503260010ABCD0INVOICE 2026-001                                     1503260010000"
+      ]
+    },
+    {
+      "id": "error-raw-empty-lines",
+      "fn": "raw_parse_lines",
+      "lines": []
+    },
+    {
+      "id": "error-raw-unknown-record",
+      "fn": "raw_parse_lines",
+      "lines": [
+        "5                                                                                                                               "
+      ]
+    }
+  ]
+}
