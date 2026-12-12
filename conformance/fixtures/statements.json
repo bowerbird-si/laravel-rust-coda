@@ -691,6 +691,228 @@
                     }
                 ]
             }
+        },
+        {
+            "id": "multi-statement-with-movements",
+            "out": {
+                "ok": true,
+                "statements": [
+                    {
+                        "date": "2026-03-15",
+                        "new_date": "2026-03-15",
+                        "sequence_number": "1",
+                        "initial_balance": 1000,
+                        "new_balance": 1250,
+                        "informational_message": "",
+                        "account": {
+                            "name": "EXAMPLE CORP",
+                            "bic": "TESTBEBB",
+                            "company_identification_number": "00000000000",
+                            "number": "BE00000000000000               ",
+                            "currency_code": "EUR",
+                            "country_code": "BE",
+                            "description": "MAIN OPERATING ACCOUNT"
+                        },
+                        "transactions": [
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 1,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 250,
+                                "message": "FIRST STATEMENT TX 1",
+                                "structured_message": "",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-03-16",
+                        "new_date": "2026-03-15",
+                        "sequence_number": "2",
+                        "initial_balance": 1250,
+                        "new_balance": 1550,
+                        "informational_message": "",
+                        "account": {
+                            "name": "EXAMPLE CORP",
+                            "bic": "TESTBEBB",
+                            "company_identification_number": "00000000000",
+                            "number": "BE00000000000000               ",
+                            "currency_code": "EUR",
+                            "country_code": "BE",
+                            "description": "MAIN OPERATING ACCOUNT"
+                        },
+                        "transactions": [
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 2,
+                                "transaction_sequence": 1,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 300,
+                                "message": "SECOND STATEMENT TX 1",
+                                "structured_message": "",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "edge-sign-and-blank-glob",
+            "out": {
+                "ok": true,
+                "statements": [
+                    {
+                        "date": "2026-03-15",
+                        "new_date": "2026-03-15",
+                        "sequence_number": "1",
+                        "initial_balance": 100,
+                        "new_balance": 150,
+                        "informational_message": "",
+                        "account": {
+                            "name": "EXAMPLE CORP",
+                            "bic": "TESTBEBB",
+                            "company_identification_number": "00000000000",
+                            "number": "BE00000000000000               ",
+                            "currency_code": "EUR",
+                            "country_code": "BE",
+                            "description": "MAIN OPERATING ACCOUNT"
+                        },
+                        "transactions": [
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 1,
+                                "transaction_sequence_detail": 0,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 50,
+                                "message": "SIGN 2 AND BLANK GLOB",
+                                "structured_message": "",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "0",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "edge-rollover-date-php",
+            "out": {
+                "ok": true,
+                "statements": [
+                    {
+                        "date": "2026-03-03",
+                        "new_date": "2026-03-03",
+                        "sequence_number": "1",
+                        "initial_balance": 1250,
+                        "new_balance": 1750,
+                        "informational_message": "",
+                        "account": {
+                            "name": "EXAMPLE CORP",
+                            "bic": "TESTBEBB",
+                            "company_identification_number": "00000000000",
+                            "number": "BE00000000000000               ",
+                            "currency_code": "EUR",
+                            "country_code": "BE",
+                            "description": "MAIN OPERATING ACCOUNT"
+                        },
+                        "transactions": []
+                    }
+                ]
+            }
+        },
+        {
+            "id": "edge-globalization-cross-sequence",
+            "out": {
+                "ok": true,
+                "statements": [
+                    {
+                        "date": "2026-03-15",
+                        "new_date": "2026-03-15",
+                        "sequence_number": "1",
+                        "initial_balance": 1250,
+                        "new_balance": 1750,
+                        "informational_message": "",
+                        "account": {
+                            "name": "EXAMPLE CORP",
+                            "bic": "TESTBEBB",
+                            "company_identification_number": "00000000000",
+                            "number": "BE00000000000000               ",
+                            "currency_code": "EUR",
+                            "country_code": "BE",
+                            "description": "MAIN OPERATING ACCOUNT"
+                        },
+                        "transactions": [
+                            {
+                                "account": {
+                                    "name": "",
+                                    "bic": "",
+                                    "number": "",
+                                    "currency_code": ""
+                                },
+                                "statement_sequence": 1,
+                                "transaction_sequence": 2,
+                                "transaction_sequence_detail": 1,
+                                "transaction_date": "2026-03-15",
+                                "valuta_date": "2026-03-15",
+                                "amount": 500,
+                                "message": "DETAIL SEQ 2",
+                                "structured_message": "",
+                                "client_reference": "",
+                                "transaction_code": {
+                                    "type": "5",
+                                    "family": "01",
+                                    "operation": "01",
+                                    "category": "000"
+                                },
+                                "sepa_direct_debit": null
+                            }
+                        ]
+                    }
+                ]
+            }
         }
     ]
 }

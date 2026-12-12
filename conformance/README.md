@@ -11,7 +11,7 @@ This folder holds the PHP oracle for `laravel-rust-coda`, running the pinned `co
 
 ## Counting rule
 
-`[fixtures] count` in `parity.toml` is the total number of entries across the `cases` arrays of all JSON files in `conformance/fixtures/` (currently 22).
+`[fixtures] count` in `parity.toml` is the total number of entries across the `cases` arrays of all JSON files in `conformance/fixtures/` (currently 26).
 
 ## Regenerating
 
