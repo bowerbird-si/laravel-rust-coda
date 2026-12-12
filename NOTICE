@@ -1,0 +1,11 @@
+laravel-rust-coda
+Copyright (c) 2026 Bowerbird SI. MIT License (see LICENSE).
+
+This software reproduces the behaviour of the following project. It is an independent implementation,
+written from public specifications and from the observed behaviour of that project, and contains no code
+from it.
+
+--------------------------------------------------------------------------------
+codelicious/php-coda-parser v2.8
+https://github.com/wimverstuyf/php-coda-parser
+Licence: GPL-2.0

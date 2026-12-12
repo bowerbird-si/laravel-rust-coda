@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-coda-conformance",
+    "description": "The PHP oracle for laravel-rust-coda's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "codelicious/php-coda-parser": "v2.8"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
