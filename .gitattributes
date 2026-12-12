@@ -1,0 +1,2 @@
+# Fuzz seeds are byte-for-byte records, including padding and line endings.
+fuzz/corpus/** -text whitespace=-trailing-space

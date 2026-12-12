@@ -15,6 +15,14 @@ homepage.workspace = true
 authors.workspace = true
 
 [dependencies]
+laravel-rust = { version = "0.3", default-features = false }
+laravel-rust-coda-core = { version = "0.1.0", path = "../laravel-rust-coda-core" }
+tokio = { version = "1", features = ["rt"] }
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt"] }
 
 [lints]
 workspace = true

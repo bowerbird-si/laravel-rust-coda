@@ -27,7 +27,7 @@ count = 26
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-12
 
 # One row per upstream ability. A row written by the spec writer starts `planned` or `diverged`;
@@ -37,191 +37,229 @@ verified = 2026-12-12
 [[ability]]
 id = "parser.parse-file"
 upstream = "Parse a CODA file from disk into statements (ISO-8859-1 to UTF-8)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/statements.json#basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::basic_single_statement",
     "conformance/fixtures/statements.json#latin1-file-encoding",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::latin1_file_encoding",
 ]
 
 [[ability]]
 id = "parser.parse-lines"
 upstream = "Parse UTF-8 CODA record lines into statements (skipping empty lines)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/statements.json#parse-lines-utf8-skips-empty",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::parse_lines_utf8_skips_empty",
     "conformance/fixtures/errors.json#error-empty-lines",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::error_empty_lines",
     "conformance/fixtures/errors.json#error-only-blank-lines",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::error_only_blank_lines",
 ]
 
 [[ability]]
 id = "parser.multi-statement"
 upstream = "Split multi-statement files on each Header record (0) with independent sequence numbers"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/statements.json#account-structures-multi-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::account_structures_multi_statement",
     "conformance/fixtures/statements.json#multi-statement-with-movements",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::multi_statement_with_movements",
 ]
 
 [[ability]]
 id = "lines-parser.parse-file"
 upstream = "Parse a CODA file from disk into raw typed 128-character records"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_basic_single_statement",
     "conformance/fixtures/raw_lines.json#raw-structured-messages",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_structured_messages",
     "conformance/fixtures/raw_lines.json#raw-info-fallback",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_info_fallback",
 ]
 
 [[ability]]
 id = "lines-parser.parse-lines"
 upstream = "Parse UTF-8 CODA record lines into raw typed 128-character records"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/raw_lines.json#raw-parse-lines-basic",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_parse_lines_basic",
     "conformance/fixtures/errors.json#error-raw-empty-lines",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::error_raw_empty_lines",
     "conformance/fixtures/errors.json#error-raw-unknown-record",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::error_raw_unknown_record",
 ]
 
 [[ability]]
 id = "record.identification"
 upstream = "Febelfin CODA 2.6 Record 0 (Header / Identification)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_basic_single_statement",
     "conformance/fixtures/statements.json#basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::basic_single_statement",
 ]
 
 [[ability]]
 id = "record.initial-state"
 upstream = "Febelfin CODA 2.6 Record 1 (Old Balance)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_basic_single_statement",
     "conformance/fixtures/statements.json#account-structures-multi-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::account_structures_multi_statement",
 ]
 
 [[ability]]
 id = "record.transaction-part-1"
 upstream = "Febelfin CODA 2.6 Record 2.1 (Movement Part 1)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_basic_single_statement",
     "conformance/fixtures/statements.json#basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::basic_single_statement",
 ]
 
 [[ability]]
 id = "record.transaction-part-2"
 upstream = "Febelfin CODA 2.6 Record 2.2 (Movement Part 2)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_basic_single_statement",
     "conformance/fixtures/statements.json#basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::basic_single_statement",
 ]
 
 [[ability]]
 id = "record.transaction-part-3"
 upstream = "Febelfin CODA 2.6 Record 2.3 (Movement Part 3)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_basic_single_statement",
     "conformance/fixtures/statements.json#info-fallback-and-messages",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::info_fallback_and_messages",
 ]
 
 [[ability]]
 id = "record.information-part-1"
 upstream = "Febelfin CODA 2.6 Record 3.1 (Information Part 1)"
-status = "planned"
+status = "covered"
 core = false
 tests = [
     "conformance/fixtures/raw_lines.json#raw-structured-messages",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_structured_messages",
     "conformance/fixtures/raw_lines.json#raw-info-fallback",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_info_fallback",
 ]
 
 [[ability]]
 id = "record.information-part-2"
 upstream = "Febelfin CODA 2.6 Record 3.2 (Information Part 2)"
-status = "planned"
+status = "covered"
 core = false
 tests = [
     "conformance/fixtures/raw_lines.json#raw-info-fallback",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_info_fallback",
 ]
 
 [[ability]]
 id = "record.information-part-3"
 upstream = "Febelfin CODA 2.6 Record 3.3 (Information Part 3)"
-status = "planned"
+status = "covered"
 core = false
 tests = [
     "conformance/fixtures/raw_lines.json#raw-info-fallback",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_info_fallback",
 ]
 
 [[ability]]
 id = "record.free-message"
 upstream = "Febelfin CODA 2.6 Record 4 (Free Communication)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_basic_single_statement",
     "conformance/fixtures/statements.json#basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::basic_single_statement",
 ]
 
 [[ability]]
 id = "record.new-state"
 upstream = "Febelfin CODA 2.6 Record 8 (New Balance)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_basic_single_statement",
     "conformance/fixtures/statements.json#basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::basic_single_statement",
 ]
 
 [[ability]]
 id = "record.end-summary"
 upstream = "Febelfin CODA 2.6 Record 9 (Trailer / End Summary)"
-status = "planned"
+status = "covered"
 core = false
 tests = [
     "conformance/fixtures/raw_lines.json#raw-basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::raw_basic_single_statement",
 ]
 
 [[ability]]
 id = "account.structures"
 upstream = "Account number structures 0 (BBAN), 1 (Foreign), 2 (BE IBAN), 3 (Foreign IBAN)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/statements.json#account-structures-multi-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::account_structures_multi_statement",
 ]
 
 [[ability]]
 id = "account.other-party"
 upstream = "Counterparty account name, BIC, and last-space split into number and currency"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/statements.json#basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::basic_single_statement",
     "conformance/fixtures/statements.json#info-fallback-and-messages",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::info_fallback_and_messages",
 ]
 
 [[ability]]
 id = "value.amount-and-sign"
 upstream = "Signed 16-digit and unsigned 15-digit amounts in thousandths"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/statements.json#basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::basic_single_statement",
     "conformance/fixtures/statements.json#edge-sign-and-blank-glob",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::edge_sign_and_blank_glob",
     "conformance/fixtures/errors.json#error-non-digit-amount",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::error_non_digit_amount",
 ]
 
 [[ability]]
@@ -232,57 +270,71 @@ core = true
 reason = "Impossible calendar dates (such as 310226) are rejected with an invalid-date error rather than silently rolling over to the next month as PHP DateTime does."
 tests = [
     "conformance/fixtures/statements.json#basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::basic_single_statement",
     "conformance/fixtures/statements.json#missing-optional-records",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::missing_optional_records",
     "conformance/fixtures/statements.json#edge-rollover-date-php",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::edge_rollover_date_php",
     "conformance/fixtures/errors.json#error-non-digit-date",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::error_non_digit_date",
 ]
 
 [[ability]]
 id = "value.structured-message"
 upstream = "Structured communication extraction (types 101, 102, 105, and unknown types)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/statements.json#structured-messages-and-sepa",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::structured_messages_and_sepa",
 ]
 
 [[ability]]
 id = "value.sepa-direct-debit"
 upstream = "SEPA Direct Debit metadata (structured type 127 with transaction family 05)"
-status = "planned"
+status = "covered"
 core = false
 tests = [
     "conformance/fixtures/statements.json#structured-messages-and-sepa",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::structured_messages_and_sepa",
 ]
 
 [[ability]]
 id = "message.assembly-and-fallback"
 upstream = "Free-text space normalization, 2.1-2.3 concatenation, and 2.2 client reference + 3.1-3.3 fallback"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/statements.json#basic-single-statement",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::basic_single_statement",
     "conformance/fixtures/statements.json#info-fallback-and-messages",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::info_fallback_and_messages",
 ]
 
 [[ability]]
 id = "transaction.globalization-filter"
 upstream = "Transaction grouping by sequence/detail number and globalized/collective summary filtering"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/statements.json#globalization-and-collective",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::globalization_and_collective",
     "conformance/fixtures/statements.json#edge-globalization-cross-sequence",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::edge_globalization_cross_sequence",
 ]
 
 [[ability]]
 id = "validation.line-and-fields"
 upstream = "Line length (128 chars), unknown record codes, and numeric field validation"
-status = "planned"
+status = "covered"
 core = true
 tests = [
     "conformance/fixtures/errors.json#error-line-too-short",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::error_line_too_short",
     "conformance/fixtures/errors.json#error-line-too-long",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::error_line_too_long",
     "conformance/fixtures/errors.json#error-unknown-record-type",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::error_unknown_record_type",
     "conformance/fixtures/errors.json#error-non-digit-txcode",
+    "crates/laravel-rust-coda-core/tests/conformance.rs::error_non_digit_txcode",
 ]

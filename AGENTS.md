@@ -1,6 +1,6 @@
 # laravel-rust-coda
 
-TODO: one sentence on what laravel-rust-coda does.
+Parses Belgian CODA bank statement files in Rust.
 
 This package follows the bowerbird-si [package standards](https://github.com/bowerbird-si/package-kit/blob/2a186f65d569102ea4a8517762e17933a5cb3031/STANDARDS.md)
 at the kit commit pinned in `kit.toml`. The skills in `.agents/skills/` teach the workflows; read the

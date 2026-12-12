@@ -1,0 +1,24 @@
+[package]
+name = "laravel-rust-coda-core"
+description = "Rust port of codelicious/php-coda-parser: framework-free Belgian CODA parsing. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/laravel-rust-coda-core"
+readme = "README.md"
+keywords = ["laravel", "coda", "php-coda-parser", "codelicious"]
+categories = ["parser-implementations"]
+include = ["src/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true
