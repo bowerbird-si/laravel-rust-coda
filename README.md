@@ -15,7 +15,7 @@ that PHP itself generates.
 
 ```toml
 [dependencies]
-laravel-rust-coda = "0.3"
+laravel-rust-coda = "0.4"
 ```
 
 ```rust
@@ -72,7 +72,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-coda/blob/main/docs
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-coda` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
+| `laravel-rust-coda` | `laravel-rust` 0.7 | 0.7.0 | 0.7.0 | 1.99 |
 | `laravel-rust-coda-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
